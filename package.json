@@ -3,16 +3,17 @@
     "version": "0.0.1",
     "description": "Automatically extract the top selling items across all main categories.",
     "dependencies": {
-        "apify": "2.2.2",
+        "apify": "^3.5.2",
         "cheerio": "^1.0.0-rc.5",
         "puppeteer": "*"
     },
     "devDependencies": {
         "@apify/eslint-config": "0.0.3",
+        "apify-cli": "^1.1.1",
         "eslint": "^7.0.0"
     },
     "scripts": {
-        "start": "node src/main.js"
+        "start": "apify run"
     },
     "author": "mihails@apify.com",
     "license": "Apache Version 2.0, January 2004"

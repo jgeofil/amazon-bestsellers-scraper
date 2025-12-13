@@ -3,8 +3,6 @@ const cheerio = require('cheerio');
 
 const { VALID_URL_SUBSTRINGS } = require('./consts');
 
-const { utils: { enqueueLinks } } = Apify;
-
 function validateStartUrls(domain, categoryUrls) {
     const allUrls = [
         domain,
@@ -72,7 +70,7 @@ async function initializeRequestQueue(categoryUrls, domain, desiredDepth) {
 }
 
 async function enqueueNextCategoryLevel(page, requestQueue, nextDepthOfCrawl) {
-    await enqueueLinks({
+    await Apify.utils.enqueueLinks({
         page,
         requestQueue,
 

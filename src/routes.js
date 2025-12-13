@@ -3,13 +3,13 @@ const { LABEL } = require('./consts');
 const { getItems } = require('./getItems');
 const { injectItemPositions } = require('./utils');
 
-const { utils: { log, puppeteer, enqueueLinks } } = Apify;
+const { log } = Apify;
 
 /**
  * Enqueues main category pages on the Best Sellers homepage.
  */
 async function handleHomepage(page, requestQueue) {
-    await enqueueLinks({
+    await Apify.utils.enqueueLinks({
         page,
         requestQueue,
         selector: '[role="treeitem"] a',
@@ -29,7 +29,7 @@ async function handleHomepage(page, requestQueue) {
         log.info('New Selectors Detected');
     }
 
-    await puppeteer.injectJQuery(page);
+    await page.addJQuery();
 
     // Scrape page 1
     const firstPageResults = await getItems(request, page, pageData, label);

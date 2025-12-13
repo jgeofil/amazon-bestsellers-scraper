@@ -10,10 +10,11 @@ const {
     validateStartUrls
 } = require('./utils');
 
-const { utils: { log } } = Apify;
+const { Actor, log } = Apify;
 
-Apify.main(async () => {
-    const input = await Apify.getInput();
+Actor.main(async () => {
+    await Actor.init();
+    const input = await Actor.getInput();
 
     const {
         proxy,
@@ -25,7 +26,7 @@ Apify.main(async () => {
     validateStartUrls(domain, categoryUrls);
 
     const requestQueue = await initializeRequestQueue(categoryUrls, domain, desiredDepth);
-    const proxyConfiguration = await Apify.createProxyConfiguration(proxy);
+    const proxyConfiguration = await Actor.createProxyConfiguration(proxy);
 
     const crawler = new Apify.PuppeteerCrawler({
         maxRequestRetries: 15,

@@ -2,7 +2,6 @@
 const Apify = require('apify');
 const { load } = require('cheerio');
 
-const { puppeteer } = Apify.utils;
 const { LABEL } = require('./consts');
 const { parsePrice, parseCurrency } = require('./utils');
 
@@ -11,7 +10,7 @@ async function waitForNewPageToLoad(page, selector) {
     await page.waitForSelector(selector);
 
     for (let i = 1; i < 5; i++) {
-        await puppeteer.infiniteScroll(page, { scrollDownAndUp: true, timeoutSecs: i, waitForSecs: 5 });
+        await page.infiniteScroll({ scrollDownAndUp: true, timeoutSecs: i, waitForSecs: 5 });
         await page.waitForTimeout(5000);
     }
 }
